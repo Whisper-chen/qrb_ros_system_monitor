@@ -31,11 +31,11 @@ macro(add_ros_component component_name class_name)
     src/${component_name}.cpp
     src/monitor_node.cpp
   )
-  ament_target_dependencies(${component_name}
-    rclcpp
-    rclcpp_components
-    std_msgs
-    qrb_ros_system_monitor_interfaces
+  target_link_libraries(${component_name}
+    rclcpp::rclcpp
+    rclcpp_components::component
+    ${std_msgs_TARGETS}
+    ${qrb_ros_system_monitor_interfaces_TARGETS}
   )
   rclcpp_components_register_nodes(${component_name} ${class_name})
   install(TARGETS
@@ -59,8 +59,8 @@ add_ros_component(system_info_server "qrb_ros_system_monitor::SystemInfoServer")
 add_executable(${PROJECT_NAME}
   src/main.cpp
 )
-ament_target_dependencies(${PROJECT_NAME}
-  rclcpp
+target_link_libraries(${PROJECT_NAME}
+  rclcpp::rclcpp
 )
 target_link_libraries(${PROJECT_NAME}
   cpu_monitor
